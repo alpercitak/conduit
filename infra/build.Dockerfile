@@ -1,4 +1,4 @@
-FROM golang:1.27.4-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 WORKDIR /src
 
 ARG APP_PATH
@@ -12,7 +12,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
     -o /bin/app \
     ./apps/${APP_PATH}/cmd/${APP_PATH}/main.go
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk --no-cache add ca-certificates
 RUN adduser -D conduituser
 USER conduituser
